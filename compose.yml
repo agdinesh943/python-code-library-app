@@ -13,6 +13,8 @@ services:
     - "5001:5001"
   deploy:
     replicas: 1
+  depends_on:
+    - db
 
   book_service:
   image: agdinesh943/flm2026:bookimage
@@ -20,6 +22,8 @@ services:
     - "5002:5002"
   deploy:
     replicas: 1
+  depends_on:
+    - db
 
   borrow_service:
   image: agdinesh943/flm2026:borrowimage
@@ -27,6 +31,8 @@ services:
     - "5003:5003"
   deploy:
     replicas: 1
+  depends_on:
+    - db
 
   app_service:
   image: agdinesh943/flm2026:appimage
@@ -35,8 +41,6 @@ services:
   deploy:
     replicas: 1
   depends_on:
-    - db
     - auth_service
     - book_service
     - borrow_service
-    - app_service
