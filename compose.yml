@@ -7,7 +7,7 @@ services:
     deploy:
       replicas: 1
 
-    auth_service:
+  auth_service:
     image: agdinesh943/flm2026:authimage
     ports:
       - "5001:5001"
@@ -44,5 +44,3 @@ services:
       - auth_service
       - book_service
       - borrow_service
-
-
