@@ -1,0 +1,42 @@
+---
+services:
+  db:
+  image: agdinesh943/flm2026:dbimage
+  ports:
+    - "3306:3306"
+  deploy:
+    replicas: 1
+
+  auth_service:
+  image: agdinesh943/flm2026:authimage
+  ports:
+    - "5001:5001"
+  deploy:
+    replicas: 1
+
+  book_service:
+  image: agdinesh943/flm2026:bookimage
+  ports:
+    - "5002:5002"
+  deploy:
+    replicas: 1
+
+  borrow_service:
+  image: agdinesh943/flm2026:borrowimage
+  ports:
+    - "5003:5003"
+  deploy:
+    replicas: 1
+
+  app_service:
+  image: agdinesh943/flm2026:appimage
+  ports:
+    - "5000:5000"
+  deploy:
+    replicas: 1
+  depends_on:
+    - db
+    - auth_service
+    - book_service
+    - borrow_service
+    - app_service
